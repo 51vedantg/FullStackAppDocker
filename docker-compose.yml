@@ -3,47 +3,44 @@ version: "3.9"
 services:
 
   mysql:
-        image: mysql:latest
-        container_name: mysql-DB
+    image: mysql:8
+    container_name: mysql-DB
 
-        environment:
-          MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: Docker
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: Docker
 
-        ports:
-          - "3307:3306"
+    ports:
+      - "3307:3306"
 
-        volumes:
-          - mysql-data:/var/lib/mysql
+    volumes:
+      - mysql-data:/var/lib/mysql
 
-        healthcheck:
-          test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
-          interval: 5s
-          timeout: 5s
-          retries: 10
+    restart: always
 
   backend:
-      build: ./backend
-      container_name: backend-app
+    image: vedantgulhane/practiceapp-backend:01
+    container_name: backend-app
 
-      ports:
-        - "5000:5000"
+    ports:
+      - "5000:5000"
 
-      depends_on:
-        mysql:
-          condition: service_healthy
+    depends_on:
+      - mysql
 
-      restart: always
+    restart: always
 
   frontend:
-      build: ./frontend
-      container_name: frontend-app
+    image: vedantgulhane/practiceapp-frontend:01
+    container_name: frontend-app
 
-      ports:
-        - "5173:5173"
+    ports:
+      - "5173:5173"
 
-      depends_on:
-        - backend
+    depends_on:
+      - backend
+
+    restart: always
 
 volumes:
   mysql-data:
