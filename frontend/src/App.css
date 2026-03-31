@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  width: 100%;
+}
+
+/* Main container */
+
+.app-container {
+  text-align: center;
+  padding: 20px;
+}
+
+/* Title */
+
+.title {
+  color: white;
+  margin-bottom: 20px;
+}
+
+/* Button container */
+
+.button-container {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+
+button {
+  
+  padding: 12px 20px;
+  margin: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background-color: black;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+
+}
+
+button:hover {
+  background-color: #e0e7ff;
+}
+
+/* Active button */
+
+button.active {
+  background-color: #667eea;
+  border: 2px solid white;
+  color: white;
+  
+}  
+
+/* Content */
+
+.content {
+  margin-top: 20px;
+  
+}
